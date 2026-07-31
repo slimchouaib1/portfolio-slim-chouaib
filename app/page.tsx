@@ -17,9 +17,9 @@ import {
   Cloud,
   Database,
   ChevronDown,
-  Play,
   FileText,
   Eye,
+  Network,
 } from "lucide-react"
 import { useState, useEffect } from "react"
 import Image from "next/image"
@@ -46,34 +46,62 @@ export default function PortfolioFr() {
         previewCV: "Prévisualiser CV"
       },
       hero: {
-        role: "Président Fortum Junior Entreprise",
-        title: "Étudiant Ingénieur en IA & Data Science",
-        description: "Passionné par la construction de solutions IA innovantes et la transformation d'idées en applications concrètes et efficaces. Actuellement en 3ème année d'ingénierie, alliant leadership et innovation au quotidien.",
+        role: "CTO chez BrightByDesign",
+        title: "Ingénieur Data & IA",
+        description: "Spécialisé en LLMs, RAG, GenAI, MLOps et data engineering, je construis des produits IA de bout en bout: pipelines, APIs, dashboards, automatisation et déploiement cloud.",
         viewProjects: "Voir mes projets",
         learnMore: "En savoir plus"
       },
       about: {
         title: "À Propos de Moi",
-        description1: "Je suis un étudiant passionné qui vise l'excellence dans tout ce que j'entreprends. Mon ambition est de bâtir un parcours où mon nom résonne dans le domaine de la Data et de l'IA, reconnu pour mes compétences techniques et ma capacité à transformer les idées en solutions concrètes et efficaces.",
-        description2: "Je veux être quelqu'un dont les réalisations parlent d'elles-mêmes et inspirent confiance aux équipes et entreprises avec qui je collabore. En tant que Président de Fortum Junior Entreprise, j'allie leadership et innovation au quotidien, dirigeant des projets qui ont un impact réel.",
+        description1: "Je suis un ingénieur Data & IA orienté produit, capable de passer de l'architecture à l'implémentation hands-on sur des systèmes full-stack, data et IA.",
+        description2: "Chez BrightByDesign, je pilote la vision technologique d'une plateforme EdTech orientée data/IA. Mes travaux couvrent les LLMs, le RAG, la génération d'images, les pipelines analytics, les APIs, le cloud et les pratiques MLOps.",
         development: "Développement",
-        developmentDesc: "Full-Stack & IA",
+        developmentDesc: "Data, GenAI & MLOps",
         leadership: "Leadership",
         leadershipDesc: "Président FJE"
       },
       experience: {
         title: "Expérience Professionnelle",
+        brightByDesign: {
+          title: "Chief Technology Officer (CTO)",
+          company: "BrightByDesign",
+          date: "Jan 2026 - Présent",
+          description: "Plateforme EdTech / intelligence émotionnelle pour enfants et familles - Belgique",
+          tasks: [
+            "Direction de la vision technologique et de l'exécution technique, de l'architecture produit au déploiement en production",
+            "Développement et maintenance de la plateforme web, des APIs, des interfaces frontend, des services backend, des dashboards et des outils internes",
+            "Fine-tuning d'un modèle propriétaire de génération d'images: LoRA rank 16-32 sur un transformer MMDiT (SD3.5) avec rectified-flow sampling, entraîné sur des dizaines de milliers de paires image-caption",
+            "Validation du modèle avec FID 11.7, CLIPScore 0.326 et 58% de préférence humaine face au modèle de base",
+            "Mise en place des fondations data/IA: pipelines, suivi des progrès utilisateurs, analytics, modèles de données, dashboards et préparation MLOps",
+            "Automatisation des workflows avec n8n et intégration de pratiques GDPR/privacy-by-design"
+          ],
+          technologies: ["SD3.5", "LoRA", "MMDiT", "RAG", "MLOps", "FastAPI", "n8n", "GDPR"]
+        },
+        timsoft: {
+          title: "Stagiaire PFE Data Science & Full Stack",
+          company: "Timsoft Tunisia",
+          date: "Jan - Juin 2026",
+          description: "Application POS intelligente pour cafés/restaurants",
+          tasks: [
+            "Conception et développement d'une application POS intelligente full-stack avec React, TypeScript, FastAPI et PostgreSQL",
+            "Construction d'un pipeline POS de 178 839 transactions, 63 049 commandes, 122 articles et 10 000 clients",
+            "Benchmark de modèles de prévision de la demande: Prophet, SARIMA, XGBoost, LightGBM, LSTM et TFT",
+            "Développement d'un modèle hybride de détection d'anomalies atteignant 80.6% de précision, 94.3% de recall et F1 = 0.869",
+            "Création d'une segmentation RFM + K-Means générant 15 segments actionnables et pipelines de recommandation produit"
+          ],
+          technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL", "LightGBM", "LSTM", "TFT", "K-Means"]
+        },
         biGuard: {
-          title: "Développeur IA et Data Engineering",
-          company: "BiGuard - Biware",
+          title: "Stagiaire Data/IA",
+          company: "Biware Consulting",
           date: "Juin - Août 2025",
           description: "Application d'Assistant Financier Intelligent",
           tasks: [
-            "Développement complet d'une application web de gestion budgétaire avec recommandations automatiques",
-            "Mise en place d'un clustering intelligent pour classifier automatiquement les transactions",
-            "Conception de modèles d'anomaly detection pour identifier des comportements financiers suspects",
-            "Création d'un chatbot interactif pour accompagner les utilisateurs",
-            "Déploiement cloud sur Microsoft Azure avec APIs, bases de données et pipelines"
+            "Développement d'un système de budgétisation prédictive réduisant les anomalies financières de 90%",
+            "Conception d'un pipeline ML complet: feature engineering, clustering et évaluation",
+            "Déploiement d'un chatbot LLaMA pour l'assistance financière avec FastAPI, Azure et NLP",
+            "Intégration de l'API Plaid pour l'analyse en temps réel et la classification transactionnelle"
           ],
           technologies: ["Python", "Scikit-Learn", "Flask", "React.js", "Azure", "SQL", "Plaid API"]
         },
@@ -92,38 +120,60 @@ export default function PortfolioFr() {
       projects: {
         title: "Projets Clés",
         nsmVision: {
-          title: "NSM VISION 2025",
-          subtitle: "Plateforme SaaS de gestion et d'analyse du crédit pour les PME",
+          title: "NSM Vision",
+          subtitle: "Scoring crédit PME avec Django et Power BI",
           tasks: [
-            "Solution cloud pour automatiser l'analyse des risques de crédit via IA et ML",
-            "Tableaux de bord interactifs et reporting via Power BI",
-            "Chatbot intelligent pour guider les demandes de crédit",
-            "Architecture évolutive et sécurisée"
+            "Moteur de scoring temps réel atteignant AUC = 0.93 et 93% de précision",
+            "Feature engineering automatisé pour l'analyse du risque crédit",
+            "Dashboards Power BI interactifs et RBAC complet pour les accès métiers"
           ],
-          technologies: ["AWS", "Python", "Django", "React.js", "MongoDB", "Power BI"],
+          technologies: ["Python", "Django", "Power BI", "Machine Learning", "RBAC"],
           viewProject: "Voir le projet"
         },
         memora: {
-          title: "MEMORA 2025",
-          subtitle: "Système d'aide à la décision pour le diagnostic d'Alzheimer",
+          title: "MEMORA",
+          subtitle: "Diagnostic Alzheimer avec R, ML et Shiny",
           tasks: [
-            "Développement d'un système pour prédire la maladie d'Alzheimer à partir de données cliniques",
-            "Intégration de clustering non supervisé pour améliorer les performances des modèles",
-            "Création d'une interface web avec Shiny pour la saisie des données et la prédiction"
+            "Modèle ML hybride KNN, Random Forest et SVM atteignant 95% de précision et 93% de recall",
+            "Interface Shiny pour la prédiction en temps réel",
+            "Segmentation patient par clustering"
           ],
           technologies: ["R", "Random Forest", "KNN", "SVM", "Shiny", "Python"],
+          viewProject: "Voir le projet",
           viewReport: "Voir le rapport"
         },
         aiHealthcare: {
-          title: "AI Healthcare Assistant 2025",
-          subtitle: "Hackathon - Assistant IA pour les professionnels de santé",
+          title: "Assistant IA Santé",
+          subtitle: "Hackathon 2025, Generative AI / RAG",
           tasks: [
-            "Création d'un assistant IA pour répondre aux questions médicales et assister dans les diagnostics",
-            "Développement d'une application d'automatisation des flux de travail avec modèles IA",
-            "Interface de gestion des tâches et automatisation des décisions"
+            "Assistant médical LLaMA/OpenAI optimisé pour le retrieval et la génération",
+            "Évaluation avec ROUGE-L = 1.0588 et F1 = 0.86",
+            "Pipeline complet: preprocessing, RAG, optimisation du temps de réponse de 20% et intégration cloud"
           ],
-          technologies: ["Python", "Llama", "OpenAI", "NLP", "Hugging Face", "TensorFlow", "Flask"],
-          viewDemo: "Voir la démo"
+          technologies: ["LLaMA", "OpenAI", "RAG", "NLP", "Azure", "Python"],
+          viewProject: "Voir le projet"
+        },
+        brainScan: {
+          title: "BrainScan AI",
+          subtitle: "Classification de tumeurs cérébrales avec Deep Learning",
+          tasks: [
+            "CNN EfficientNetB0 pour classification 4 classes: gliome, méningiome, pituitaire et normal",
+            "Performance atteignant 97% d'accuracy",
+            "Architecture MLOps avec Docker, FastAPI, tracking MLflow et CI/CD GitHub Actions"
+          ],
+          technologies: ["EfficientNetB0", "PyTorch", "FastAPI", "Docker", "MLflow", "CI/CD"],
+          viewProject: "Voir le projet"
+        },
+        unmask: {
+          title: "UnMask",
+          subtitle: "Détection automatique de fake news avec NLP/Transformers",
+          tasks: [
+            "Classifieur NLP basé sur RoBERTa-Large atteignant environ 98% d'accuracy",
+            "Module de génération de contre-arguments avec T5",
+            "API d'inférence FastAPI + Docker avec tests, CI/CD et structure de production"
+          ],
+          technologies: ["RoBERTa", "T5", "Transformers", "FastAPI", "Docker", "CI/CD"],
+          viewProject: "Voir le projet"
         },
         biGuard: {
           title: "BiGuard Application",
@@ -150,9 +200,9 @@ export default function PortfolioFr() {
       education: {
         title: "Éducation",
         tekup: {
-          school: "École Supérieure Privée des Technologies et de l'Ingénierie, TEK-UP",
-          degree1: "3ème année en ingénierie, spécialité IA et science des données",
-          period1: "2023 – Présent",
+          school: "Université TEK-UP",
+          degree1: "Ingénierie en IA & Data Science",
+          period1: "Sep 2021 - Présent",
           degree2: "Cycle préparatoire intégré",
           period2: "2021-2023"
         }
@@ -246,34 +296,62 @@ export default function PortfolioFr() {
         previewCV: "Preview CV"
       },
       hero: {
-        role: "President Fortum Junior Enterprise",
-        title: "AI & Data Science Engineering Student",
-        description: "Passionate about building innovative AI solutions and transforming ideas into concrete and efficient applications. Currently in 3rd year of engineering, combining leadership and innovation on a daily basis.",
+        role: "CTO at BrightByDesign",
+        title: "Data & AI Engineer",
+        description: "Focused on LLMs, RAG, GenAI, MLOps and data engineering, I build AI products end to end: pipelines, APIs, dashboards, automation and cloud deployment.",
         viewProjects: "View my projects",
         learnMore: "Learn more"
       },
       about: {
         title: "About Me",
-        description1: "I am a passionate student who aims for excellence in everything I undertake. My ambition is to build a career where my name resonates in the field of Data and AI, recognized for my technical skills and ability to transform ideas into concrete and efficient solutions.",
-        description2: "I want to be someone whose achievements speak for themselves and inspire confidence in the teams and companies I collaborate with. As President of Fortum Junior Enterprise, I combine leadership and innovation daily, leading projects that have real impact.",
+        description1: "I am a product-minded Data & AI engineer who can move from architecture to hands-on implementation across full-stack, data and AI systems.",
+        description2: "At BrightByDesign, I lead the technology vision for a data/AI-driven EdTech platform. My work spans LLMs, RAG, image generation, analytics pipelines, APIs, cloud deployment and MLOps practices.",
         development: "Development",
-        developmentDesc: "Full-Stack & AI",
+        developmentDesc: "Data, GenAI & MLOps",
         leadership: "Leadership",
         leadershipDesc: "FJE President"
       },
       experience: {
         title: "Professional Experience",
+        brightByDesign: {
+          title: "Chief Technology Officer (CTO)",
+          company: "BrightByDesign",
+          date: "Jan 2026 - Present",
+          description: "EdTech / emotional intelligence platform for children and families - Belgium",
+          tasks: [
+            "Lead the technology vision and technical execution from product architecture to production deployment",
+            "Develop and maintain the web platform, APIs, frontend interfaces, backend services, dashboards and internal tools",
+            "Fine-tuned a proprietary image-generation model: LoRA rank 16-32 on an MMDiT transformer (SD3.5) with rectified-flow sampling, trained on tens of thousands of image-caption pairs",
+            "Validated the model at FID 11.7, CLIPScore 0.326 and 58% human preference over the base model",
+            "Built the data/AI foundations: pipelines, user progress tracking, analytics, data models, dashboards and MLOps preparation",
+            "Automated workflows with n8n and integrated GDPR/privacy-by-design practices"
+          ],
+          technologies: ["SD3.5", "LoRA", "MMDiT", "RAG", "MLOps", "FastAPI", "n8n", "GDPR"]
+        },
+        timsoft: {
+          title: "Final-Year Data Science & Full-Stack Intern",
+          company: "Timsoft Tunisia",
+          date: "Jan - June 2026",
+          description: "Intelligent POS application for cafes/restaurants",
+          tasks: [
+            "Designed and developed a full-stack intelligent POS application with React, TypeScript, FastAPI and PostgreSQL",
+            "Built a POS data pipeline with 178,839 transactions, 63,049 orders, 122 items and 10,000 customers",
+            "Benchmarked demand forecasting models: Prophet, SARIMA, XGBoost, LightGBM, LSTM and TFT",
+            "Developed a hybrid anomaly detection model reaching 80.6% precision, 94.3% recall and F1 = 0.869",
+            "Created RFM + K-Means segmentation with 15 actionable segments and product recommendation pipelines"
+          ],
+          technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL", "LightGBM", "LSTM", "TFT", "K-Means"]
+        },
         biGuard: {
-          title: "AI and Data Engineering Developer",
-          company: "BiGuard - Biware",
+          title: "Data/AI Intern",
+          company: "Biware Consulting",
           date: "June - August 2025",
           description: "Intelligent Financial Assistant Application",
           tasks: [
-            "Complete development of a budget management web application with automatic recommendations",
-            "Implementation of intelligent clustering to automatically classify transactions",
-            "Design of anomaly detection models to identify suspicious financial behaviors",
-            "Creation of an interactive chatbot to assist users",
-            "Cloud deployment on Microsoft Azure with APIs, databases and pipelines"
+            "Developed a predictive budgeting system reducing financial anomalies by 90%",
+            "Designed a complete ML pipeline: feature engineering, clustering and evaluation",
+            "Deployed a LLaMA-based financial assistance chatbot with FastAPI, Azure and NLP",
+            "Integrated the Plaid API for real-time analysis and transactional classification"
           ],
           technologies: ["Python", "Scikit-Learn", "Flask", "React.js", "Azure", "SQL", "Plaid API"]
         },
@@ -292,38 +370,60 @@ export default function PortfolioFr() {
       projects: {
         title: "Key Projects",
         nsmVision: {
-          title: "NSM VISION 2025",
-          subtitle: "SaaS platform for credit management and analysis for SMEs",
+          title: "NSM Vision",
+          subtitle: "SME credit scoring with Django and Power BI",
           tasks: [
-            "Cloud solution to automate credit risk analysis via AI and ML",
-            "Interactive dashboards and reporting via Power BI",
-            "Intelligent chatbot to guide credit applications",
-            "Scalable and secure architecture"
+            "Real-time scoring engine reaching AUC = 0.93 and 93% accuracy",
+            "Automated feature engineering for credit risk analysis",
+            "Interactive Power BI dashboards and full RBAC for business access control"
           ],
-          technologies: ["AWS", "Python", "Django", "React.js", "MongoDB", "Power BI"],
+          technologies: ["Python", "Django", "Power BI", "Machine Learning", "RBAC"],
           viewProject: "View project"
         },
         memora: {
-          title: "MEMORA 2025",
-          subtitle: "Decision support system for Alzheimer's disease diagnosis",
+          title: "MEMORA",
+          subtitle: "Alzheimer diagnosis with R, ML and Shiny",
           tasks: [
-            "Development of a system to predict Alzheimer's disease from clinical data",
-            "Integration of unsupervised clustering to improve model performance",
-            "Creation of a web interface with Shiny for data input and prediction"
+            "Hybrid ML model with KNN, Random Forest and SVM reaching 95% accuracy and 93% recall",
+            "Shiny interface for real-time prediction",
+            "Patient segmentation through clustering"
           ],
           technologies: ["R", "Random Forest", "KNN", "SVM", "Shiny", "Python"],
+          viewProject: "View project",
           viewReport: "View report"
         },
         aiHealthcare: {
-          title: "AI Healthcare Assistant 2025",
-          subtitle: "Hackathon - AI Assistant for healthcare professionals",
+          title: "Healthcare AI Assistant",
+          subtitle: "2025 Hackathon, Generative AI / RAG",
           tasks: [
-            "Creation of an AI assistant to answer medical questions and assist in diagnostics",
-            "Development of a workflow automation application with AI models",
-            "Task management interface and decision automation"
+            "LLaMA/OpenAI medical assistant optimized for retrieval and generation",
+            "Evaluation with ROUGE-L = 1.0588 and F1 = 0.86",
+            "Full pipeline: preprocessing, RAG, 20% response-time optimization and cloud integration"
           ],
-          technologies: ["Python", "Llama", "OpenAI", "NLP", "Hugging Face", "TensorFlow", "Flask"],
-          viewDemo: "View demo"
+          technologies: ["LLaMA", "OpenAI", "RAG", "NLP", "Azure", "Python"],
+          viewProject: "View project"
+        },
+        brainScan: {
+          title: "BrainScan AI",
+          subtitle: "Brain tumor classification with Deep Learning",
+          tasks: [
+            "EfficientNetB0 CNN for 4-class classification: glioma, meningioma, pituitary and normal",
+            "Model performance reaching 97% accuracy",
+            "MLOps architecture with Docker, FastAPI, MLflow tracking and GitHub Actions CI/CD"
+          ],
+          technologies: ["EfficientNetB0", "PyTorch", "FastAPI", "Docker", "MLflow", "CI/CD"],
+          viewProject: "View project"
+        },
+        unmask: {
+          title: "UnMask",
+          subtitle: "Automated fake news detection with NLP/Transformers",
+          tasks: [
+            "RoBERTa-Large NLP classifier reaching about 98% accuracy",
+            "Counter-argument generation module built with T5",
+            "FastAPI + Docker inference API with tests, CI/CD and production-ready structure"
+          ],
+          technologies: ["RoBERTa", "T5", "Transformers", "FastAPI", "Docker", "CI/CD"],
+          viewProject: "View project"
         },
         biGuard: {
           title: "BiGuard Application",
@@ -350,9 +450,9 @@ export default function PortfolioFr() {
       education: {
         title: "Education",
         tekup: {
-          school: "Private Higher School of Technologies and Engineering, TEK-UP",
-          degree1: "3rd year in engineering, specializing in AI and data science",
-          period1: "2023 – Present",
+          school: "TEK-UP University",
+          degree1: "AI & Data Science Engineering",
+          period1: "Sep 2021 - Present",
           degree2: "Integrated preparatory cycle",
           period2: "2021-2023"
         }
@@ -438,6 +538,42 @@ export default function PortfolioFr() {
   }
 
   const t = content[language as keyof typeof content]
+  const projectCards = [
+    {
+      project: t.projects.aiHealthcare,
+      Icon: Brain,
+      gradient: "from-green-500 to-teal-500",
+      textColor: "text-green-100",
+      href: "https://github.com/slimchouaib1/AI-ARTSS-Hackathon",
+    },
+    {
+      project: t.projects.brainScan,
+      Icon: Brain,
+      gradient: "from-sky-500 to-blue-600",
+      textColor: "text-sky-100",
+    },
+    {
+      project: t.projects.unmask,
+      Icon: FileText,
+      gradient: "from-rose-500 to-red-600",
+      textColor: "text-rose-100",
+    },
+    {
+      project: t.projects.nsmVision,
+      Icon: Database,
+      gradient: "from-blue-500 to-indigo-500",
+      textColor: "text-blue-100",
+      href: "https://github.com/slimchouaib1/NSM-Vision-AI-Project",
+    },
+    {
+      project: t.projects.memora,
+      Icon: Database,
+      gradient: "from-purple-500 to-pink-500",
+      textColor: "text-purple-100",
+      href: "https://github.com/slimchouaib1/Memora-R-Project",
+      report: true,
+    },
+  ]
 
   const downloadCV = () => {
     // Créer le contenu HTML pour le PDF
@@ -1006,6 +1142,66 @@ export default function PortfolioFr() {
           </div>
 
           <div className="space-y-8">
+            <Card className="border-l-4 border-l-indigo-500 hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
+              <CardHeader>
+                <div className="flex justify-between items-start">
+                  <div>
+                    <CardTitle className="text-xl text-slate-800">{t.experience.brightByDesign.title}</CardTitle>
+                    <CardDescription className="text-lg font-medium text-indigo-600">
+                      {t.experience.brightByDesign.company}
+                    </CardDescription>
+                  </div>
+                  <Badge variant="outline" className="bg-indigo-50">
+                    {t.experience.brightByDesign.date}
+                  </Badge>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-slate-600 mb-4 font-medium">{t.experience.brightByDesign.description}</p>
+                <ul className="list-disc list-inside space-y-2 text-slate-600 mb-6">
+                  {t.experience.brightByDesign.tasks.map((task, index) => (
+                    <li key={index}>{task}</li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-2">
+                  {t.experience.brightByDesign.technologies.map((tech) => (
+                    <Badge key={tech} variant="secondary" className="hover:scale-105 transition-transform">
+                      {tech}
+                    </Badge>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="border-l-4 border-l-cyan-500 hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
+              <CardHeader>
+                <div className="flex justify-between items-start">
+                  <div>
+                    <CardTitle className="text-xl text-slate-800">{t.experience.timsoft.title}</CardTitle>
+                    <CardDescription className="text-lg font-medium text-cyan-600">{t.experience.timsoft.company}</CardDescription>
+                  </div>
+                  <Badge variant="outline" className="bg-cyan-50">
+                    {t.experience.timsoft.date}
+                  </Badge>
+                </div>
+              </CardHeader>
+              <CardContent>
+                <p className="text-slate-600 mb-4 font-medium">{t.experience.timsoft.description}</p>
+                <ul className="list-disc list-inside space-y-2 text-slate-600 mb-6">
+                  {t.experience.timsoft.tasks.map((task, index) => (
+                    <li key={index}>{task}</li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-2">
+                  {t.experience.timsoft.technologies.map((tech) => (
+                    <Badge key={tech} variant="secondary" className="hover:scale-105 transition-transform">
+                      {tech}
+                    </Badge>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
             <Card className="border-l-4 border-l-blue-500 hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
               <CardHeader>
                 <div className="flex justify-between items-start">
@@ -1077,165 +1273,57 @@ export default function PortfolioFr() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <Card className="group hover:shadow-2xl transition-all duration-300 hover:scale-[1.05] border-0 shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-blue-500 to-indigo-500 text-white rounded-t-lg">
-                <CardTitle className="flex items-center gap-2 text-xl">
-                  <Brain className="w-6 h-6" />
-                  {t.projects.nsmVision.title}
-                </CardTitle>
-                <CardDescription className="text-blue-100">
-                  {t.projects.nsmVision.subtitle}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="pt-6">
-                <ul className="list-disc list-inside space-y-2 text-sm text-slate-600 mb-4">
-                  {t.projects.nsmVision.tasks.map((task, index) => (
-                    <li key={index}>{task}</li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-1 mb-4">
-                  {t.projects.nsmVision.technologies.map((tech) => (
-                    <Badge key={tech} variant="outline" className="text-xs hover:scale-105 transition-transform">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-                <a
-                  href="https://github.com/slimchouaib1/NSM-Vision-AI-Project"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center w-full justify-center border border-blue-200 rounded-md px-3 py-2 text-sm font-medium hover:scale-105 transition-transform bg-transparent group-hover:bg-blue-50"
-                  style={{ textDecoration: 'none' }}
-                >
-                  <ExternalLink className="w-4 h-4 mr-2" />
-                  {t.projects.nsmVision.viewProject}
-                </a>
-              </CardContent>
-            </Card>
-
-            <Card className="group hover:shadow-2xl transition-all duration-300 hover:scale-[1.05] border-0 shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-t-lg">
-                <CardTitle className="flex items-center gap-2 text-xl">
-                  <Database className="w-6 h-6" />
-                  {t.projects.memora.title}
-                </CardTitle>
-                <CardDescription className="text-purple-100">
-                  {t.projects.memora.subtitle}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="pt-6">
-                <ul className="list-disc list-inside space-y-2 text-sm text-slate-600 mb-4">
-                  {t.projects.memora.tasks.map((task, index) => (
-                    <li key={index}>{task}</li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-1 mb-4">
-                  {t.projects.memora.technologies.map((tech) => (
-                    <Badge key={tech} variant="outline" className="text-xs hover:scale-105 transition-transform">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-                <div className="flex gap-2">
-                  <a
-                    href="https://github.com/slimchouaib1/Memora-R-Project"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center flex-1 justify-center border border-purple-200 rounded-md px-3 py-2 text-sm font-medium hover:scale-105 transition-transform bg-transparent group-hover:bg-purple-50"
-                    style={{ textDecoration: 'none' }}
-                  >
-                    <ExternalLink className="w-4 h-4 mr-2" />
-                    {t.projects.nsmVision.viewProject}
-                  </a>
-                  <button
-                    onClick={() => setShowMemoraModal(true)}
-                    className="inline-flex items-center flex-1 justify-center border border-purple-200 rounded-md px-3 py-2 text-sm font-medium hover:scale-105 transition-transform bg-purple-500 text-white hover:bg-purple-600"
-                  >
-                    <FileText className="w-4 h-4 mr-2" />
-                    {t.projects.memora.viewReport}
-                  </button>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="group hover:shadow-2xl transition-all duration-300 hover:scale-[1.05] border-0 shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-green-500 to-teal-500 text-white rounded-t-lg">
-                <CardTitle className="flex items-center gap-2 text-xl">
-                  <Brain className="w-6 h-6" />
-                  {t.projects.aiHealthcare.title}
-                </CardTitle>
-                <CardDescription className="text-green-100">
-                  {t.projects.aiHealthcare.subtitle}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="pt-6">
-                <ul className="list-disc list-inside space-y-2 text-sm text-slate-600 mb-4">
-                  {t.projects.aiHealthcare.tasks.map((task, index) => (
-                    <li key={index}>{task}</li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-1 mb-4">
-                  {t.projects.aiHealthcare.technologies.map((tech) => (
-                    <Badge key={tech} variant="outline" className="text-xs hover:scale-105 transition-transform">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-                <a
-                  href="https://github.com/slimchouaib1/AI-ARTSS-Hackathon"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center w-full justify-center border border-green-200 rounded-md px-3 py-2 text-sm font-medium hover:scale-105 transition-transform bg-transparent group-hover:bg-green-50"
-                  style={{ textDecoration: 'none' }}
-                >
-                  <ExternalLink className="w-4 h-4 mr-2" />
-                  {t.projects.nsmVision.viewProject}
-                </a>
-              </CardContent>
-            </Card>
-
-            <Card className="group hover:shadow-2xl transition-all duration-300 hover:scale-[1.05] border-0 shadow-lg">
-              <CardHeader className="bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-t-lg">
-                <CardTitle className="flex items-center gap-2 text-xl">
-                  <Cloud className="w-6 h-6" />
-                  {t.projects.biGuard.title}
-                </CardTitle>
-                <CardDescription className="text-orange-100">{t.projects.biGuard.subtitle}</CardDescription>
-              </CardHeader>
-              <CardContent className="pt-6">
-                <ul className="list-disc list-inside space-y-2 text-sm text-slate-600 mb-4">
-                  {t.projects.biGuard.tasks.map((task, index) => (
-                    <li key={index}>{task}</li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-1 mb-4">
-                  {t.projects.biGuard.technologies.map((tech) => (
-                    <Badge key={tech} variant="outline" className="text-xs hover:scale-105 transition-transform">
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-                <div className="flex gap-2">
-                  <a
-                    href="https://github.com/slimchouaib1/BiGuard-AI-Project"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center flex-1 justify-center border border-orange-200 rounded-md px-3 py-2 text-sm font-medium hover:scale-105 transition-transform bg-transparent group-hover:bg-orange-50"
-                    style={{ textDecoration: 'none' }}
-                  >
-                    <ExternalLink className="w-4 h-4 mr-2" />
-                    {t.projects.biGuard.viewProject}
-                  </a>
-                  <button
-                    onClick={() => setShowDemoModal(true)}
-                    className="inline-flex items-center flex-1 justify-center border border-orange-200 rounded-md px-3 py-2 text-sm font-medium hover:scale-105 transition-transform bg-orange-500 text-white hover:bg-orange-600"
-                  >
-                    <Play className="w-4 h-4 mr-2" />
-                    {t.projects.biGuard.viewDemo}
-                  </button>
-                </div>
-              </CardContent>
-            </Card>
+            {projectCards.map(({ project, Icon, gradient, textColor, href, report }) => (
+              <Card
+                key={project.title}
+                className="group hover:shadow-2xl transition-all duration-300 hover:scale-[1.03] border-0 shadow-lg"
+              >
+                <CardHeader className={`bg-gradient-to-r ${gradient} text-white rounded-t-lg`}>
+                  <CardTitle className="flex items-center gap-2 text-xl">
+                    <Icon className="w-6 h-6" />
+                    {project.title}
+                  </CardTitle>
+                  <CardDescription className={textColor}>{project.subtitle}</CardDescription>
+                </CardHeader>
+                <CardContent className="pt-6">
+                  <ul className="list-disc list-inside space-y-2 text-sm text-slate-600 mb-4">
+                    {project.tasks.map((task, index) => (
+                      <li key={index}>{task}</li>
+                    ))}
+                  </ul>
+                  <div className="flex flex-wrap gap-1 mb-4">
+                    {project.technologies.map((tech) => (
+                      <Badge key={tech} variant="outline" className="text-xs hover:scale-105 transition-transform">
+                        {tech}
+                      </Badge>
+                    ))}
+                  </div>
+                  <div className="flex gap-2 flex-wrap">
+                    {href && (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center flex-1 min-w-36 justify-center border border-slate-200 rounded-md px-3 py-2 text-sm font-medium hover:scale-105 transition-transform bg-transparent group-hover:bg-slate-50"
+                        style={{ textDecoration: 'none' }}
+                      >
+                        <ExternalLink className="w-4 h-4 mr-2" />
+                        {project.viewProject}
+                      </a>
+                    )}
+                    {report && "viewReport" in project && (
+                      <button
+                        onClick={() => setShowMemoraModal(true)}
+                        className="inline-flex items-center flex-1 min-w-36 justify-center border border-purple-200 rounded-md px-3 py-2 text-sm font-medium hover:scale-105 transition-transform bg-purple-500 text-white hover:bg-purple-600"
+                      >
+                        <FileText className="w-4 h-4 mr-2" />
+                        {project.viewReport}
+                      </button>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
@@ -1258,7 +1346,7 @@ export default function PortfolioFr() {
               </CardHeader>
               <CardContent className="pt-6">
                 <div className="flex flex-wrap gap-2">
-                  {["Python", "Java", "C++", "PHP", "R", "SQL"].map((lang) => (
+                  {["Python", "SQL", "R", "Java", "C++", "JavaScript", "TypeScript", "Linux"].map((lang) => (
                     <Badge key={lang} className="hover:scale-105 transition-transform bg-blue-100 text-blue-800">
                       {lang}
                     </Badge>
@@ -1276,7 +1364,7 @@ export default function PortfolioFr() {
               </CardHeader>
               <CardContent className="pt-6">
                 <div className="flex flex-wrap gap-2">
-                  {["TensorFlow", "Scikit-learn", "PyTorch", "Keras", "XGBoost", "MLflow", "LightGBM"].map((tool) => (
+                  {["Scikit-learn", "TensorFlow", "PyTorch", "XGBoost", "LightGBM", "LSTM", "TFT", "MLflow"].map((tool) => (
                     <Badge key={tool} className="hover:scale-105 transition-transform bg-purple-100 text-purple-800">
                       {tool}
                     </Badge>
@@ -1294,7 +1382,7 @@ export default function PortfolioFr() {
               </CardHeader>
               <CardContent className="pt-6">
                 <div className="flex flex-wrap gap-2">
-                  {["Django", "React.js", "Angular", "Flask", "Symfony", "Bootstrap"].map((framework) => (
+                  {["React", "Next.js", "TypeScript", "FastAPI", "Django", "Flask"].map((framework) => (
                     <Badge key={framework} className="hover:scale-105 transition-transform bg-green-100 text-green-800">
                       {framework}
                     </Badge>
@@ -1312,7 +1400,7 @@ export default function PortfolioFr() {
               </CardHeader>
               <CardContent className="pt-6">
                 <div className="flex flex-wrap gap-2">
-                  {["Azure", "AWS", "Docker", "CI/CD", "SaaS Architecture"].map((cloud) => (
+                  {["AWS", "Azure", "OCI", "Docker", "CI/CD", "DevOps", "DevSecOps", "MLOps"].map((cloud) => (
                     <Badge key={cloud} className="hover:scale-105 transition-transform bg-orange-100 text-orange-800">
                       {cloud}
                     </Badge>
@@ -1330,7 +1418,7 @@ export default function PortfolioFr() {
               </CardHeader>
               <CardContent className="pt-6">
                 <div className="flex flex-wrap gap-2">
-                  {["Power BI", "Tableau", "Hadoop", "Spark", "Kafka", "ETL"].map((data) => (
+                  {["Pandas", "NumPy", "Spark", "Kafka", "Hadoop", "PostgreSQL", "MongoDB", "Power BI", "Tableau"].map((data) => (
                     <Badge key={data} className="hover:scale-105 transition-transform bg-indigo-100 text-indigo-800">
                       {data}
                     </Badge>
@@ -1343,12 +1431,12 @@ export default function PortfolioFr() {
               <CardHeader className="bg-gradient-to-r from-pink-500 to-pink-600 text-white rounded-t-lg">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <Brain className="w-5 h-5" />
-                  IA & NLP
+                  {language === "french" ? "GenAI / LLMs" : "GenAI / LLMs"}
                 </CardTitle>
               </CardHeader>
               <CardContent className="pt-6">
                 <div className="flex flex-wrap gap-2">
-                  {["GPT", "BERT", "Hugging Face", "SpaCy", "Computer Vision", "Transformers", "OpenAI"].map((ai) => (
+                  {["GPT", "LLaMA", "Mistral", "BERT", "Transformers", "RAG", "Fine-tuning", "Prompt Engineering", "LoRA", "SD3.5"].map((ai) => (
                     <Badge key={ai} className="hover:scale-105 transition-transform bg-pink-100 text-pink-800">
                       {ai}
                     </Badge>

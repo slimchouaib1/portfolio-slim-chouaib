@@ -5,7 +5,7 @@ import './globals.css'
 
 export const metadata: Metadata = {
   title: 'Slim Chouaib',
-  description: 'Portfolio de Slim Chouaib - Ingénieur IA & Data Science',
+  description: 'Portfolio de Slim Chouaib - Ingénieur Data & IA spécialisé en LLMs, RAG et MLOps',
   generator: 'Next.js',
   icons: {
     icon: '/images/slim-portrait.jpg',
