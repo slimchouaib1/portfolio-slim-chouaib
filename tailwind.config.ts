@@ -12,7 +12,17 @@ const config: Config = {
   ],
   theme: {
   	extend: {
+  		fontFamily: {
+  			display: ['var(--font-display)', 'Georgia', 'serif'],
+  			body: ['var(--font-body)', 'system-ui', 'sans-serif'],
+  		},
   		colors: {
+  			porcelain: '#ECEEF1',
+  			gallery: '#F7F8F9',
+  			ink: '#13203A',
+  			stone: '#5D6678',
+  			brass: '#A8844F',
+  			glass: '#D7E3EA',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

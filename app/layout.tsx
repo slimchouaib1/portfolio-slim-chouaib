@@ -1,16 +1,28 @@
 import type { Metadata } from 'next'
-import { GeistSans } from 'geist/font/sans'
-import { GeistMono } from 'geist/font/mono'
+import { Bodoni_Moda, Jost } from 'next/font/google'
 import './globals.css'
+
+const display = Bodoni_Moda({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  variable: '--font-display',
+  display: 'swap',
+})
+
+const body = Jost({
+  subsets: ['latin'],
+  variable: '--font-body',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   title: 'Slim Chouaib',
   description: 'Portfolio de Slim Chouaib - Ingénieur Data & IA spécialisé en LLMs, RAG et MLOps',
   generator: 'Next.js',
   icons: {
-    icon: '/images/slim-portrait.jpg',
-    shortcut: '/images/slim-portrait.jpg',
-    apple: '/images/slim-portrait.jpg',
+    icon: '/images/slim-profile.jpg',
+    shortcut: '/images/slim-profile.jpg',
+    apple: '/images/slim-profile.jpg',
   },
 }
 
@@ -20,17 +32,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <style>{`
-html {
-  font-family: ${GeistSans.style.fontFamily};
-  --font-sans: ${GeistSans.variable};
-  --font-mono: ${GeistMono.variable};
-}
-        `}</style>
-      </head>
-      <body>{children}</body>
+    <html lang="fr" className={`${display.variable} ${body.variable}`}>
+      <body className="font-body bg-porcelain text-ink antialiased">{children}</body>
     </html>
   )
 }
